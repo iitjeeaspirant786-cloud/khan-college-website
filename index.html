@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Khan College — A modern, accredited institution with multidisciplinary programs, research, and vibrant campus life."
+    />
+    <title>Khan College — Official Website</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles: Professional, responsive, accessible -->
+    <style>
+      :root {
+        --bg: #f7fbff;
+        --text: #0f2338;
+        --muted: #5e7289;
+        --card: #ffffff;
+        --accent: #0b67ff;
+        --accent-2: #00a3ff;
+        --accent-3: #0b67ff1a;
+        --success: #2e9b5d;
+        --warning: #ffae00;
+        --danger: #e84141;
+        --shadow: 0 14px 36px rgba(15, 35, 56, 0.08);
+        --radius: 14px;
+        --maxw: 1200px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1421;
+          --text: #eaf1f8;
+          --muted: #a8b6c7;
+          --card: #101c2d;
+          --accent: #4c8dff;
+          --accent-2: #2bc1ff;
+          --accent-3: #2a4c801f;
+          --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        font-family: Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--text);
+        background: radial-gradient(
+              800px 320px at 10% 0%,
+              #eaf4ff 0%,
+              var(--bg) 40%
+            )
+            fixed,
+          var(--bg);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Layout */
+      .wrap {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 800;
+        box-shadow: var(--shadow);
+        letter-spacing: 0.5px;
+        user-select: none;
+      }
+      .tag {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      /* Navigation */
+      nav.primary {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        background: var(--card);
+        color: inherit;
+        border: 1px solid rgba(15, 35, 56, 0.1);
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.12s, box-shadow 0.12s, background 0.2s,
+          border-color 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+      .btn.primary {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        border: none;
+        color: #fff;
+      }
+      .btn.ghost {
+        background: transparent;
+        border-color: rgba(15, 35, 56, 0.15);
+      }
+      .btn.active {
+        border-color: var(--accent);
+        background: var(--accent-3);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--accent-2);
+        outline-offset: 2px;
+      }
+
+      /* Hero */
+      .hero {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid rgba(15, 35, 56, 0.1);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .lead {
+        color: var(--muted);
+        line-height: 1.6;
+        margin-top: 8px;
+      }
+      .statbar {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .stat {
+        background: linear-gradient(
+          180deg,
+          rgba(11, 103, 255, 0.08),
+          rgba(11, 103, 255, 0.04)
+        );
+        padding: 10px 14px;
+        border-radius: 10px;
+        min-width: 120px;
+        text-align: center;
+      }
+      .stat b {
+        color: var(--accent);
+        font-size: 18px;
+      }
+
+      /* Feature grid */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .feature {
+        background: var(--card);
+        border: 1px solid rgba(15, 35, 56, 0.1);
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: var(--shadow);
+      }
+      .feature strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      /* Sections/cards */
+      section.page {
+        margin-top: 24px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 16px;
+        margin-top: 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(15, 35, 56, 0.1);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .card h3 {
+        margin-top: 0;
+      }
+
+      /* Gallery */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .gallery img {
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 10px;
+        background: #dfe8f2;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .gallery img:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+
+      /* Faculty */
+      .faculty {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .faculty-card {
+        text-align: center;
+        border: 1px solid rgba(15, 35, 56, 0.1);
+        border-radius: 12px;
+        padding: 12px;
+        background: linear-gradient(180deg, #fff, #fbfdff);
+      }
+      @media (prefers-color-scheme: dark) {
+        .faculty-card {
+          background: linear-gradient(180deg, #111a2a, #0f1928);
+        }
+      }
+      .avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        margin: 0 auto;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #fff;
+      }
+
+      /* Programs */
+      .programs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .program-card {
+        border: 1px solid rgba(15, 35, 56, 0.1);
+        border-radius: 12px;
+        padding: 12px;
+        background: var(--card);
+      }
+
+      /* Testimonials */
+      .testimonials {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .quote {
+        background: var(--card);
+        border: 1px solid rgba(15, 35, 56, 0.1);
+        border-radius: 12px;
+        padding: 12px;
+        font-style: italic;
+      }
+
+      /* Forms */
+      form {
+        display: grid;
+        gap: 10px;
+      }
+      input,
+      textarea,
+      select {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(15, 35, 56, 0.18);
+        background: transparent;
+        color: inherit;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #7c8d9f;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(11, 103, 255, 0.12);
+      }
+      .help {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 28px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 13px;
+      }
+
+      /* Utilities */
+      .muted {
+        color: var(--muted);
+      }
+      .hidden {
+        display: none !important;
+      }
+      .spacer {
+        height: 10px;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(11, 103, 255, 0.08);
+        border: 1px solid rgba(11, 103, 255, 0.14);
+        font-size: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .faculty {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .programs {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        nav.primary {
+          justify-content: center;
+        }
+        .features,
+        .faculty,
+        .gallery,
+        .programs,
+        .testimonials {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Header -->
+      <header>
+        <div class="brand" aria-label="Khan College">
+          <div class="logo" aria-hidden="true">KC</div>
+          <div>
+            <h1 style="margin: 0">Khan College</h1>
+            <div class="tag">UGC Approved • NAAC A+ • Multidisciplinary</div>
+          </div>
+        </div>
+
+        <nav class="primary" aria-label="Primary">
+          <button class="btn" data-nav="home">Home</button>
+          <button class="btn" data-nav="about">About</button>
+          <button class="btn" data-nav="programs">Programs</button>
+          <button class="btn" data-nav="departments">Departments</button>
+          <button class="btn" data-nav="research">Research</button>
+          <button class="btn" data-nav="events">Events</button>
+          <button class="btn" data-nav="gallery">Gallery</button>
+          <button class="btn" data-nav="faculty">Faculty</button>
+          <button class="btn" data-nav="placements">Placements</button>
+          <button class="btn" data-nav="contact">Contact</button>
+          <button class="btn primary" data-nav="admissions">Apply</button>
+        </nav>
+      </header>
+
+      <main id="main">
+        <!-- HOME -->
+        <section id="page-home" class="page">
+          <div class="hero">
+            <div class="panel">
+              <h2>Welcome to Khan College</h2>
+              <p class="lead">
+                A nationally recognized institution offering cutting‑edge
+                programs, industry partnerships, and a dynamic campus life that
+                empowers students to shape their future.
+              </p>
+
+              <div class="chips" style="margin-top: 10px">
+                <div class="chip">A+ Accreditation</div>
+                <div class="chip">Top Recruiters</div>
+                <div class="chip">Modern Labs</div>
+                <div class="chip">Scholarships</div>
+              </div>
+
+              <div class="spacer"></div>
+
+              <div class="actions">
+                <button class="btn primary" id="cta-apply">Apply Now</button>
+                <button class="btn" id="cta-depts">Explore Departments</button>
+                <button class="btn" id="cta-events">Upcoming Events</button>
+                <button class="btn ghost" id="downloadBrochure">
+                  Download Brochure
+                </button>
+              </div>
+
+              <div class="spacer"></div>
+
+              <div
+                style="
+                  display: flex;
+                  gap: 12px;
+                  align-items: center;
+                  flex-wrap: wrap;
+                "
+              >
+                <div style="flex: 1; min-width: 260px">
+                  <div class="muted">Subscribe to our newsletter</div>
+                  <div style="display: flex; gap: 8px; margin-top: 8px">
+                    <input
+                      id="newsletterEmail"
+                      placeholder="you@domain.com"
+                      inputmode="email"
+                      aria-label="Newsletter email"
+                    />
+                    <button class="btn" id="subscribeBtn">Subscribe</button>
+                  </div>
+                  <div
+                    id="subscribeMsg"
+                    class="help"
+                    style="margin-top: 6px"
+                    aria-live="polite"
+                  ></div>
+                </div>
+                <div class="stat">
+                  <b>A++</b>
+                  <div class="muted" style="font-size: 12px">Accreditation</div>
+                </div>
+                <div class="stat">
+                  <b>50+</b>
+                  <div class="muted" style="font-size: 12px">Recruiters</div>
+                </div>
+                <div class="stat">
+                  <b>1200+</b>
+                  <div class="muted" style="font-size: 12px">Students</div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel" aria-label="Highlights">
+              <h3 style="margin-top: 0">Highlights</h3>
+              <ul class="muted" style="line-height: 1.7">
+                <li>
+                  Modern infrastructure with smart classrooms and advanced labs
+                </li>
+                <li>Industry‑aligned curriculum and capstone projects</li>
+                <li>Strong alumni network and mentorship programs</li>
+                <li>Active clubs: coding, robotics, arts, sports</li>
+                <li>Merit‑based scholarships and financial aid</li>
+              </ul>
+            </aside>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <strong>About Khan College</strong>
+              <p class="muted">
+                Founded to uplift students through world‑class education and
+                practical skills.
+              </p>
+              <p style="margin-top: 8px">
+                <button class="btn" data-nav="about">Read more</button>
+              </p>
+            </div>
+            <div class="feature">
+              <strong>Academic Programs</strong>
+              <p class="muted">
+                UG & PG programs across sciences, engineering, commerce, arts,
+                and management.
+              </p>
+              <p style="margin-top: 8px">
+                <button class="btn" data-nav="programs">View programs</button>
+              </p>
+            </div>
+            <div class="feature">
+              <strong>Campus Life</strong>
+              <p class="muted">
+                Clubs, sports, cultural events, and research opportunities.
+              </p>
+              <p style="margin-top: 8px">
+                <button class="btn" data-nav="events">View events</button>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="page-about" class="page hidden">
+          <div class="card">
+            <h2>About Khan College</h2>
+            <p class="muted">
+              Khan College is a premier institution committed to excellence in
+              teaching, research, and community engagement. Our mission is to
+              develop ethical leaders and innovators through an
+              interdisciplinary approach and experiential learning.
+            </p>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Vision & Mission</h3>
+                <p class="muted">
+                  Empower students to solve real‑world problems using knowledge,
+                  creativity, and empathy.
+                </p>
+                <ul class="muted">
+                  <li>Inclusive education for diverse learners</li>
+                  <li>Industry partnerships & entrepreneurship</li>
+                  <li>Research with measurable impact</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Accreditations & Rankings</h3>
+                <p class="muted">
+                  UGC Approved • NAAC A+ • Recognized by top recruiters and
+                  research bodies.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROGRAMS -->
+        <section id="page-programs" class="page hidden">
+          <div class="card">
+            <h2>Programs</h2>
+            <p class="muted">
+              Undergraduate and postgraduate programs designed for modern
+              careers.
+            </p>
+            <div class="programs" id="programsGrid"></div>
+          </div>
+        </section>
+
+        <!-- DEPARTMENTS -->
+        <section id="page-departments" class="page hidden">
+          <div class="card">
+            <h2>Departments</h2>
+            <p class="muted">
+              Explore our departments and the programs they offer.
+            </p>
+            <div id="departmentsList" style="margin-top: 12px"></div>
+          </div>
+        </section>
+
+        <!-- RESEARCH -->
+        <section id="page-research" class="page hidden">
+          <div class="card">
+            <h2>Research & Innovation</h2>
+            <p class="muted">
+              Labs, centers, grants, and publications that advance knowledge and
+              societal impact.
+            </p>
+            <div class="grid-2">
+              <div class="card" id="researchList"></div>
+              <div class="card">
+                <h3>Focus Areas</h3>
+                <div class="chips">
+                  <div class="chip">AI & ML</div>
+                  <div class="chip">Robotics</div>
+                  <div class="chip">Sustainable Energy</div>
+                  <div class="chip">Bioinformatics</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EVENTS -->
+        <section id="page-events" class="page hidden">
+          <div class="card">
+            <h2>Events & News</h2>
+            <div id="eventsContainer" style="margin-top: 12px"></div>
+            <div
+              style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap"
+            >
+              <button class="btn" id="addEvent">Add Event (demo)</button>
+              <button class="btn" id="clearAllEvents">Clear Events</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="page-gallery" class="page hidden">
+          <div class="card">
+            <h2>Gallery</h2>
+            <div
+              class="gallery"
+              id="galleryContainer"
+              style="margin-top: 12px"
+            ></div>
+            <div
+              style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap"
+            >
+              <input
+                id="imgUrl"
+                placeholder="Image URL (optional demo)"
+                aria-label="Gallery image URL"
+              />
+              <button class="btn" id="addImg">Add</button>
+              <button class="btn" id="clearGallery">Clear</button>
+            </div>
+            <div class="help" style="margin-top: 6px">
+              Tip: Paste any Unsplash URL or leave blank to add a demo image via
+              prompt.
+            </div>
+          </div>
+        </section>
+
+        <!-- FACULTY -->
+        <section id="page-faculty" class="page hidden">
+          <div class="card">
+            <h2>Faculty Directory</h2>
+            <div
+              class="faculty"
+              id="facultyContainer"
+              style="margin-top: 12px"
+            ></div>
+          </div>
+        </section>
+
+        <!-- PLACEMENTS -->
+        <section id="page-placements" class="page hidden">
+          <div class="card">
+            <h2>Placements</h2>
+            <p class="muted">
+              Strong relationships with top recruiters and a proven placement
+              record.
+            </p>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Top Recruiters</h3>
+                <ul class="muted" id="recruitersList"></ul>
+              </div>
+              <div class="card">
+                <h3>Stats</h3>
+                <ul class="muted">
+                  <li>Highest CTC: 22 LPA</li>
+                  <li>Average CTC: 8.5 LPA</li>
+                  <li>Offers: 300+ (2024)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="spacer"></div>
+            <h3>Student Testimonials</h3>
+            <div class="testimonials" id="testimonialsGrid"></div>
+          </div>
+        </section>
+
+        <!-- ADMISSIONS -->
+        <section id="page-admissions" class="page hidden">
+          <div class="card">
+            <h2>Admissions</h2>
+            <p class="muted">
+              Fill the application form — data saved locally to show as a
+              submission.
+            </p>
+
+            <form id="admissionForm" style="margin-top: 12px" novalidate>
+              <input
+                id="app_fullname"
+                placeholder="Full name"
+                required
+                aria-label="Full name"
+              />
+              <input
+                id="app_email"
+                placeholder="Email"
+                required
+                inputmode="email"
+                aria-label="Email"
+              />
+              <select id="app_program" aria-label="Program">
+                <option>BSc Computer Science</option>
+                <option>BA Economics</option>
+                <option>BCom</option>
+                <option>MBA</option>
+              </select>
+              <textarea
+                id="app_statement"
+                rows="4"
+                placeholder="Statement of purpose (short)"
+                aria-label="Statement of purpose"
+              ></textarea>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <button class="btn primary" type="submit">
+                  Submit Application
+                </button>
+                <button class="btn" id="saveApplicationDraft" type="button">
+                  Save Draft
+                </button>
+              </div>
+              <div
+                id="admissionMsg"
+                class="help"
+                style="margin-top: 8px"
+                aria-live="polite"
+              ></div>
+            </form>
+
+            <div style="margin-top: 12px" class="card">
+              <h3>Submitted Applications (local)</h3>
+              <div
+                id="applicationsList"
+                class="muted"
+                style="max-height: 260px; overflow: auto"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="page-contact" class="page hidden">
+          <div class="card">
+            <h2>Contact Us</h2>
+            <form id="contactMain" style="margin-top: 12px" novalidate>
+              <input
+                id="contact_name"
+                placeholder="Your name"
+                aria-label="Your name"
+              />
+              <input
+                id="contact_email"
+                placeholder="Your email"
+                inputmode="email"
+                aria-label="Your email"
+              />
+              <textarea
+                id="contact_message"
+                rows="4"
+                placeholder="Message"
+                aria-label="Message"
+              ></textarea>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                <button class="btn primary" type="submit">Send</button>
+                <button class="btn" id="clearContactForm" type="button">
+                  Clear
+                </button>
+              </div>
+              <div
+                id="contactStatus"
+                class="help"
+                style="margin-top: 8px"
+                aria-live="polite"
+              ></div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer>© Khan College — A modern and premium education space.</footer>
+    </div>
+
+    <!-- Modal root (future use) -->
+    <div id="modalRoot" class="hidden" aria-hidden="true"></div>
+
+    <!-- Script: robust, modular, no errors -->
+    <script>
+      (function () {
+        const STORAGE = {
+          EVENTS: "kc_events_v1",
+          GALLERY: "kc_gallery_v1",
+          FACULTY: "kc_faculty_v1",
+          NEWSLETTER: "kc_news_v1",
+          APPLICATIONS: "kc_app_v1",
+          CONTACTS: "kc_contacts_v1",
+          DRAFT: "kc_app_draft_v1",
+        };
+
+        const DEFAULTS = {
+          programs: [
+            {
+              name: "BSc Computer Science",
+              type: "UG",
+              desc: "Core CS with AI/ML electives",
+            },
+            {
+              name: "BCom",
+              type: "UG",
+              desc: "Commerce with finance and analytics",
+            },
+            {
+              name: "BA Economics",
+              type: "UG",
+              desc: "Economics with data literacy",
+            },
+            {
+              name: "MBA",
+              type: "PG",
+              desc: "Management with industry immersion",
+            },
+            {
+              name: "MSc Computer Science",
+              type: "PG",
+              desc: "Advanced CS and research",
+            },
+            {
+              name: "Diploma in AI",
+              type: "Diploma",
+              desc: "Applied AI foundations",
+            },
+          ],
+          departments: [
+            {
+              name: "Computer Science",
+              courses: ["BSc CS", "MSc CS", "Diploma in AI"],
+            },
+            { name: "Physics & Maths", courses: ["BSc Physics", "BSc Maths"] },
+            { name: "Commerce", courses: ["BCom", "BBM"] },
+            {
+              name: "Arts & Humanities",
+              courses: ["BA English", "BA History"],
+            },
+            { name: "Management", courses: ["BBA", "MBA"] },
+            {
+              name: "Biological Sciences",
+              courses: ["BSc Biology", "MSc Biology"],
+            },
+          ],
+          research: [
+            {
+              title: "AI for Healthcare",
+              desc: "Predictive models for early diagnosis",
+              lead: "Dr. Aisha Khan",
+            },
+            {
+              title: "Smart Energy Grids",
+              desc: "Optimization of distributed power systems",
+              lead: "Prof. Vikram Singh",
+            },
+            {
+              title: "Literature & Society",
+              desc: "Cultural narratives in modern times",
+              lead: "Dr. Meera Patel",
+            },
+          ],
+          recruiters: [
+            "TCS",
+            "Infosys",
+            "Wipro",
+            "Accenture",
+            "HCL",
+            "Amazon",
+            "Flipkart",
+          ],
+          testimonials: [
+            {
+              name: "Rahul Verma",
+              text: "Great faculty and placements. My internship turned into a full‑time offer!",
+            },
+            {
+              name: "Aisha Siddiqui",
+              text: "Labs are modern, and projects are industry‑relevant. Loved the mentorship.",
+            },
+            {
+              name: "Neha Gupta",
+              text: "Clubs and campus life kept me motivated. Learned leadership and teamwork.",
+            },
+          ],
+          events: [
+            {
+              id: genId(),
+              title: "Orientation 2025",
+              date: "2025-08-10",
+              desc: "Welcome sessions, introductions and campus tour.",
+            },
+            {
+              id: genId(),
+              title: "Tech Talk: AI Trends",
+              date: "2025-09-18",
+              desc: "Industry talk on AI and careers.",
+            },
+          ],
+          gallery: [
+            "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop&s=0",
+            "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop&s=0",
+          ],
+          faculty: [
+            {
+              id: genId(),
+              name: "Dr. Aisha Khan",
+              title: "Head, Computer Science",
+              bio: "Specialization in AI & ML",
+            },
+            {
+              id: genId(),
+              name: "Prof. Vikram Singh",
+              title: "Dean, Sciences",
+              bio: "Physics and research labs",
+            },
+            {
+              id: genId(),
+              name: "Dr. Meera Patel",
+              title: "Head, Arts",
+              bio: "Culture and literature",
+            },
+          ],
+        };
+
+        const APP = {
+          events: load(STORAGE.EVENTS) || DEFAULTS.events.slice(),
+          gallery: load(STORAGE.GALLERY) || DEFAULTS.gallery.slice(),
+          faculty: load(STORAGE.FACULTY) || DEFAULTS.faculty.slice(),
+          newsletter: load(STORAGE.NEWSLETTER) || [],
+          applications: load(STORAGE.APPLICATIONS) || [],
+          contacts: load(STORAGE.CONTACTS) || [],
+        };
+
+        // Utils
+        function genId() {
+          return "id_" + Math.random().toString(36).slice(2, 9);
+        }
+        function save(key, val) {
+          localStorage.setItem(key, JSON.stringify(val));
+        }
+        function load(key) {
+          try {
+            const v = localStorage.getItem(key);
+            return v ? JSON.parse(v) : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function el(q) {
+          return document.querySelector(q);
+        }
+        function els(q) {
+          return Array.from(document.querySelectorAll(q));
+        }
+        function escape(s) {
+          if (!s) return "";
+          return String(s)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;");
+        }
+        function initials(name) {
+          return (name || "")
+            .split(" ")
+            .map((x) => x[0])
+            .slice(0, 2)
+            .join("")
+            .toUpperCase();
+        }
+        function validEmail(x) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+        }
+
+        // Navigation
+        const sections = {
+          home: el("#page-home"),
+          about: el("#page-about"),
+          programs: el("#page-programs"),
+          departments: el("#page-departments"),
+          research: el("#page-research"),
+          events: el("#page-events"),
+          gallery: el("#page-gallery"),
+          faculty: el("#page-faculty"),
+          placements: el("#page-placements"),
+          contact: el("#page-contact"),
+          admissions: el("#page-admissions"),
+        };
+        function showSection(name) {
+          Object.values(sections).forEach((s) => s.classList.add("hidden"));
+          els("nav.primary .btn").forEach((b) => b.classList.remove("active"));
+          const sec = sections[name];
+          const btn = el(`button[data-nav='${name}']`);
+          if (btn) btn.classList.add("active");
+          if (!sec) return;
+          sec.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          history.replaceState(null, "", "#" + name);
+        }
+        els("button[data-nav]").forEach((b) =>
+          b.addEventListener("click", () => showSection(b.dataset.nav))
+        );
+        el("#cta-apply")?.addEventListener("click", () =>
+          showSection("admissions")
+        );
+        el("#cta-depts")?.addEventListener("click", () =>
+          showSection("departments")
+        );
+        el("#cta-events")?.addEventListener("click", () =>
+          showSection("events")
+        );
+        window.addEventListener("hashchange", () => {
+          const target = (location.hash || "#home").replace("#", "");
+          if (sections[target]) showSection(target);
+        });
+
+        // Programs render
+        function renderPrograms() {
+          const grid = el("#programsGrid");
+          grid.innerHTML = DEFAULTS.programs
+            .map(
+              (p) => `
+          <div class="program-card">
+            <strong>${escape(p.name)}</strong>
+            <div class="muted" style="font-size:13px">${escape(p.type)}</div>
+            <div class="muted" style="margin-top:6px">${escape(p.desc)}</div>
+            <div style="margin-top:8px">
+              <button class="btn" data-prog="${escape(
+                p.name
+              )}">Syllabus</button>
+              <button class="btn ghost" data-prog="${escape(
+                p.name
+              )}" data-act="apply">Apply</button>
+            </div>
+          </div>
+        `
+            )
+            .join("");
+          grid.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            const name = b.dataset.prog;
+            if (b.dataset.act === "apply") {
+              showSection("admissions");
+              el("#app_program").value = name;
+            } else alert("Syllabus download is a demo in this build.");
+          });
+        }
+
+        // Departments render
+        function renderDepartments() {
+          const container = el("#departmentsList");
+          container.innerHTML = "";
+          DEFAULTS.departments.forEach((d, idx) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.style.marginTop = "10px";
+            card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong>${escape(d.name)}</strong>
+                <div class="muted" style="font-size:13px">${
+                  d.courses.length
+                } programs</div>
+              </div>
+              <div><button class="btn" data-dep="${idx}" data-act="toggle">Details</button></div>
+            </div>
+            <div class="muted" style="margin-top:8px;display:none" data-depbox="${idx}">
+              Programs:
+              <ul style="margin:6px 0 0 16px">${d.courses
+                .map((c) => "<li>" + escape(c) + "</li>")
+                .join("")}</ul>
+            </div>
+          `;
+            container.appendChild(card);
+          });
+          container.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            if (b.dataset.act === "toggle") {
+              const box = container.querySelector(
+                `[data-depbox='${b.dataset.dep}']`
+              );
+              if (box)
+                box.style.display =
+                  box.style.display === "none" ? "block" : "none";
+            }
+          });
+        }
+
+        // Research render
+        function renderResearch() {
+          const list = el("#researchList");
+          list.innerHTML = `
+          <h3 style="margin-top:0">Projects & Publications</h3>
+          ${DEFAULTS.research
+            .map(
+              (r) => `
+            <div style="padding:8px;border-bottom:1px solid rgba(15,35,56,0.08)">
+              <strong>${escape(r.title)}</strong>
+              <div class="muted" style="font-size:13px">${escape(r.desc)}</div>
+              <div class="muted" style="font-size:12px;margin-top:4px">Lead: ${escape(
+                r.lead
+              )}</div>
+            </div>
+          `
+            )
+            .join("")}
+        `;
+        }
+
+        // Events render & actions
+        function renderEvents() {
+          const c = el("#eventsContainer");
+          c.innerHTML = "";
+          if (!APP.events.length) {
+            c.innerHTML = '<div class="muted">No events scheduled.</div>';
+            return;
+          }
+          APP.events.forEach((ev) => {
+            const div = document.createElement("div");
+            div.className = "card";
+            div.style.marginTop = "10px";
+            div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong>${escape(ev.title)}</strong>
+                <div class="muted" style="font-size:13px">${escape(
+                  ev.desc
+                )}</div>
+              </div>
+              <div class="muted" style="text-align:right">
+                <div style="font-size:13px">${escape(ev.date)}</div>
+                <div style="margin-top:8px">
+                  <button class="btn" data-ev="${
+                    ev.id
+                  }" data-act="rsvp">RSVP</button>
+                  <button class="btn" data-ev="${
+                    ev.id
+                  }" data-act="del">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+            c.appendChild(div);
+          });
+        }
+        el("#addEvent").addEventListener("click", () => {
+          const title = prompt("Event title", "New Workshop");
+          if (!title) return;
+          const date =
+            prompt("Date (YYYY-MM-DD)", "2025-12-01") || "2025-12-01";
+          const desc =
+            prompt("Short description", "Interactive workshop") ||
+            "Interactive workshop";
+          APP.events.unshift({ id: genId(), title, date, desc });
+          save(STORAGE.EVENTS, APP.events);
+          renderEvents();
+        });
+        el("#clearAllEvents").addEventListener("click", () => {
+          if (confirm("Clear all events?")) {
+            APP.events = [];
+            save(STORAGE.EVENTS, APP.events);
+            renderEvents();
+          }
+        });
+        el("#eventsContainer").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const id = b.dataset.ev;
+          const act = b.dataset.act;
+          const idx = APP.events.findIndex((x) => x.id === id);
+          if (act === "rsvp") alert("Your RSVP saved locally.");
+          if (act === "del" && idx !== -1 && confirm("Delete this event?")) {
+            APP.events.splice(idx, 1);
+            save(STORAGE.EVENTS, APP.events);
+            renderEvents();
+          }
+        });
+
+        // Gallery
+        function renderGallery() {
+          const g = el("#galleryContainer");
+          g.innerHTML = "";
+          if (!APP.gallery.length) {
+            g.innerHTML = '<div class="muted">No images yet.</div>';
+            return;
+          }
+          APP.gallery.forEach((src) => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.alt = "Gallery image";
+            img.loading = "lazy";
+            img.referrerPolicy = "no-referrer";
+            img.onerror = () => {
+              img.style.opacity = "0.6";
+              img.alt = "Failed to load";
+            };
+            g.appendChild(img);
+          });
+        }
+        el("#addImg").addEventListener("click", () => {
+          const url = el("#imgUrl").value.trim();
+          if (!url) {
+            const demo = prompt(
+              "Enter Unsplash image id (e.g., photo-1503676260728-1c00da094a0b)",
+              "photo-1503676260728-1c00da094a0b"
+            );
+            if (!demo) return;
+            APP.gallery.unshift(
+              "https://images.unsplash.com/" +
+                demo +
+                "?q=80&w=1200&auto=format&fit=crop&s=0"
+            );
+          } else {
+            APP.gallery.unshift(url);
+          }
+          save(STORAGE.GALLERY, APP.gallery);
+          el("#imgUrl").value = "";
+          renderGallery();
+        });
+        el("#clearGallery").addEventListener("click", () => {
+          if (confirm("Clear gallery?")) {
+            APP.gallery = [];
+            save(STORAGE.GALLERY, APP.gallery);
+            renderGallery();
+          }
+        });
+
+        // Faculty
+        function renderFaculty() {
+          const f = el("#facultyContainer");
+          f.innerHTML = "";
+          if (!APP.faculty.length) {
+            f.innerHTML = '<div class="muted">No faculty records.</div>';
+            return;
+          }
+          APP.faculty.forEach((person) => {
+            const d = document.createElement("div");
+            d.className = "faculty-card";
+            d.innerHTML = `
+            <div class="avatar">${initials(person.name)}</div>
+            <div style="margin-top:8px;font-weight:700">${escape(
+              person.name
+            )}</div>
+            <div class="muted" style="font-size:13px">${escape(
+              person.title
+            )}</div>
+            <div class="muted" style="margin-top:6px;font-size:13px">${escape(
+              person.bio
+            )}</div>
+            <div style="margin-top:8px">
+              <button class="btn" data-f="${
+                person.id
+              }" data-act="mail">Contact</button>
+            </div>
+          `;
+            f.appendChild(d);
+          });
+          f.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            if (b.dataset.act === "mail") {
+              const person = APP.faculty.find((x) => x.id === b.dataset.f);
+              if (person) alert("Simulate opening mail to " + person.name);
+            }
+          });
+        }
+
+        // Placements
+        function renderPlacements() {
+          const r = el("#recruitersList");
+          r.innerHTML = DEFAULTS.recruiters
+            .map((c) => `<li>${escape(c)}</li>`)
+            .join("");
+          const t = el("#testimonialsGrid");
+          t.innerHTML = DEFAULTS.testimonials
+            .map(
+              (q) => `
+          <div class="quote">“${escape(q.text)}” — <b>${escape(
+                q.name
+              )}</b></div>
+        `
+            )
+            .join("");
+        }
+
+        // Admissions
+        const admissionForm = el("#admissionForm");
+        const applicationsList = el("#applicationsList");
+        function renderApplications() {
+          applicationsList.innerHTML = APP.applications.length
+            ? APP.applications
+                .map(
+                  (a) => `
+              <div style="padding:8px;border-bottom:1px solid rgba(15,35,56,0.08)">
+                <strong>${escape(a.name)}</strong> • ${escape(a.program)}
+                <div class="muted" style="font-size:13px">${escape(
+                  a.email
+                )} — ${escape(a.ts)}</div>
+              </div>
+            `
+                )
+                .join("")
+            : '<div class="muted">No submissions yet.</div>';
+        }
+        function toast(targetSel, msg) {
+          const n = el(targetSel);
+          if (n) n.textContent = msg;
+        }
+        admissionForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = el("#app_fullname").value.trim();
+          const email = el("#app_email").value.trim();
+          const program = el("#app_program").value;
+          const statement = el("#app_statement").value.trim();
+          if (!name || !email || !validEmail(email)) {
+            toast("#admissionMsg", "Valid name and email are required.");
+            return;
+          }
+          const app = {
+            id: genId(),
+            name,
+            email,
+            program,
+            statement,
+            ts: new Date().toLocaleString(),
+          };
+          APP.applications.unshift(app);
+          save(STORAGE.APPLICATIONS, APP.applications);
+          toast("#admissionMsg", "Application submitted (saved locally).");
+          admissionForm.reset();
+          localStorage.removeItem(STORAGE.DRAFT);
+          renderApplications();
+        });
+        el("#saveApplicationDraft").addEventListener("click", () => {
+          const draft = {
+            name: el("#app_fullname").value,
+            email: el("#app_email").value,
+            program: el("#app_program").value,
+            statement: el("#app_statement").value,
+          };
+          localStorage.setItem(STORAGE.DRAFT, JSON.stringify(draft));
+          toast("#admissionMsg", "Draft saved locally.");
+        });
+        // restore draft
+        const DRAFT = load(STORAGE.DRAFT);
+        if (DRAFT) {
+          el("#app_fullname").value = DRAFT.name || "";
+          el("#app_email").value = DRAFT.email || "";
+          el("#app_program").value = DRAFT.program || "BSc Computer Science";
+          el("#app_statement").value = DRAFT.statement || "";
+          toast("#admissionMsg", "Restored saved draft.");
+        }
+
+        // Contact
+        el("#contactMain").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = el("#contact_name").value.trim();
+          const email = el("#contact_email").value.trim();
+          const message = el("#contact_message").value.trim();
+          if (!name || !email || !validEmail(email) || !message) {
+            el("#contactStatus").textContent =
+              "Please fill all fields with a valid email.";
+            return;
+          }
+          APP.contacts.unshift({
+            id: genId(),
+            name,
+            email,
+            message,
+            ts: new Date().toLocaleString(),
+          });
+          save(STORAGE.CONTACTS, APP.contacts);
+          el("#contactStatus").textContent = "Message sent (simulated).";
+          el("#contactMain").reset();
+        });
+        el("#clearContactForm").addEventListener("click", () => {
+          el("#contactMain").reset();
+          el("#contactStatus").textContent = "Cleared.";
+        });
+
+        // Newsletter
+        el("#subscribeBtn").addEventListener("click", () => {
+          const email = el("#newsletterEmail").value.trim();
+          const msg = el("#subscribeMsg");
+          if (!email || !validEmail(email)) {
+            msg.textContent = "Enter a valid email.";
+            return;
+          }
+          if (APP.newsletter.includes(email)) {
+            msg.textContent = "Already subscribed.";
+            return;
+          }
+          APP.newsletter.push(email);
+          save(STORAGE.NEWSLETTER, APP.newsletter);
+          msg.textContent = "Subscribed (local).";
+          el("#newsletterEmail").value = "";
+        });
+
+        // Brochure
+        el("#downloadBrochure").addEventListener("click", () => {
+          const txt = `Khan College Brochure
+Programs:
+- BSc CS
+- BA Economics
+- BCom
+- MBA
+Facilities:
+- Smart Classrooms
+- Advanced Labs
+- Library & Research Centers
+Contact: admissions@khancollege.edu`;
+          const blob = new Blob([txt], { type: "text/plain" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "KhanCollege_Brochure.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+
+        // Initial render + deep link
+        function init() {
+          renderPrograms();
+          renderDepartments();
+          renderResearch();
+          renderEvents();
+          renderGallery();
+          renderFaculty();
+          renderPlacements();
+          renderApplications();
+          const start = (location.hash || "#home").replace("#", "");
+          showSection(sections[start] ? start : "home");
+        }
+        init();
+
+        // expose app for demo/debug
+        window.KhanCollegeApp = APP;
+      })();
+    </script>
+  </body>
+</html>
